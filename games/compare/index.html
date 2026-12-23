@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>比一比 · 大小长短 | 童趣益智乐园</title>
+  <meta name="theme-color" content="#FFF8EC">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    .compare-options { grid-template-columns: repeat(2, 1fr); gap: clamp(10px, 3vw, 20px); margin-top: 22px; }
+    .compare-options .option { min-height: clamp(180px, 34vw, 230px); padding: clamp(12px, 3vw, 22px); }
+    .size-face { aspect-ratio: 1; }
+    .size-face svg { width: 100%; height: 100%; }
+    .bar-wrap { width: 100%; display: flex; justify-content: flex-start; align-items: center; }
+    .bar {
+      height: clamp(20px, 4vw, 28px); border-radius: 999px;
+      background: linear-gradient(90deg, #7C6CF2, #5D8BFF);
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .10);
+    }
+    .dot-box { display: flex; align-items: center; justify-content: center; width: 100%; }
+    .dot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(6px, 1.6vw, 10px); }
+    .q-dot { width: clamp(18px, 3.6vw, 24px); height: clamp(18px, 3.6vw, 24px); border-radius: 50%; background: #3A86FF; }
+  </style>
+</head>
+<body class="game-page">
+  <header class="topbar">
+    <a class="back-btn" href="../../index.html">← 返回</a>
+    <div class="game-title">比一比 · 大小长短</div>
+    <button class="icon-btn" type="button" id="btnSpeak" aria-label="朗读题目">🔊 读题</button>
+  </header>
+
+  <main class="game-main">
+    <div class="progress-row">
+      <span id="roundLabel">第 1 题 / 共 8 题</span>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+
+    <section class="play-card">
+      <h1 class="prompt" id="prompt">哪个更大？</h1>
+      <p class="sub-hint">仔细看一看，选一选。</p>
+      <div class="options compare-options" id="options" role="group" aria-label="选择答案"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div class="overlay" id="winOverlay" hidden>
+    <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-emoji" aria-hidden="true">🎉</div>
+      <h2 id="winTitle">太棒了！</h2>
+      <p id="winDesc"></p>
+      <div class="stars" id="winStars" role="img"></div>
+      <div class="overlay-actions">
+        <button class="btn btn-primary" type="button" id="btnAgain">再玩一次</button>
+        <a class="btn btn-ghost" href="../../index.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

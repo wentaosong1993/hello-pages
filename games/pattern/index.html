@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>规律小火车 | 童趣益智乐园</title>
+  <meta name="theme-color" content="#FFF8EC">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    .pattern-row {
+      display: flex; flex-wrap: nowrap; justify-content: center; align-items: center;
+      gap: clamp(5px, 1.4vw, 12px); margin: 20px 0 6px; padding: clamp(10px, 2vw, 16px);
+      background: #FFF9EF; border: 2px dashed var(--line); border-radius: 22px;
+    }
+    .pattern-item {
+      flex: 1 1 0; min-width: 0; max-width: 80px; aspect-ratio: 1; display: flex; align-items: center;
+      justify-content: center; font-size: clamp(22px, 5.4vw, 44px); background: #fff;
+      border-radius: 16px; box-shadow: var(--shadow-sm);
+    }
+    .pattern-item.missing {
+      background: var(--sun-soft); border: 3px dashed var(--sun); color: #B26A00;
+      font-weight: 800; font-size: clamp(20px, 4.8vw, 38px); box-shadow: none;
+    }
+    .pattern-options { grid-template-columns: repeat(3, 1fr); }
+    .pattern-options .option {
+      min-height: 96px; padding: 12px 6px; font-size: clamp(34px, 8vw, 54px); line-height: 1;
+    }
+    @media (max-width: 430px) {
+      .pattern-row { gap: 6px; padding: 12px 8px; }
+      .pattern-options { gap: 8px; }
+    }
+  </style>
+</head>
+<body class="game-page">
+  <header class="topbar">
+    <a class="back-btn" href="../../index.html">← 返回</a>
+    <div class="game-title">规律小火车</div>
+    <button class="icon-btn" type="button" id="btnSpeak" aria-label="朗读题目">🔊 读题</button>
+  </header>
+
+  <main class="game-main">
+    <div class="progress-row">
+      <span id="roundLabel">第 1 关 / 共 6 关</span>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+
+    <section class="play-card">
+      <h1 class="prompt" id="prompt">看一看，接下来应该是什么？</h1>
+      <p class="sub-hint">读一读排列顺序，找一找重复的规律。</p>
+      <div class="pattern-row" id="patternRow" aria-label="排列顺序"></div>
+      <div class="options pattern-options" id="options" role="group" aria-label="选择答案"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div class="overlay" id="winOverlay" hidden>
+    <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-emoji" aria-hidden="true">🎉</div>
+      <h2 id="winTitle">太棒了！</h2>
+      <p id="winDesc"></p>
+      <div class="stars" id="winStars" role="img"></div>
+      <div class="overlay-actions">
+        <button class="btn btn-primary" type="button" id="btnAgain">再玩一次</button>
+        <a class="btn btn-ghost" href="../../index.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

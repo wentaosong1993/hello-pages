@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>记忆翻翻乐 | 童趣益智乐园</title>
+  <meta name="theme-color" content="#FFF8EC">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    .memory-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2vw, 14px);
+      max-width: 560px; margin: 18px auto 0;
+    }
+    .mem-card {
+      aspect-ratio: 3 / 4; min-height: 88px; perspective: 700px; background: none; border: none;
+      padding: 0; border-radius: 18px; cursor: pointer;
+    }
+    .mem-card:active { transform: scale(.97); }
+    .mem-inner {
+      position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+      transition: transform .35s cubic-bezier(.3, 1.2, .5, 1);
+    }
+    .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+    .mem-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 18px; display: flex; align-items: center; justify-content: center;
+    }
+    .mem-front {
+      background: linear-gradient(145deg, #8E7CFF, #5D8BFF); color: #fff;
+      font-size: clamp(24px, 6vw, 38px); font-weight: 800;
+      box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .12);
+    }
+    .mem-back {
+      background: #FFF9EF; border: 2px solid var(--line); transform: rotateY(180deg);
+      font-size: clamp(30px, 8vw, 54px); line-height: 1;
+    }
+    .mem-card.matched .mem-back { border-color: var(--teal); background: var(--teal-soft); animation: pop .35s; }
+    .mem-card.matched { pointer-events: none; }
+    .sub-hint { text-align: center; }
+  </style>
+</head>
+<body class="game-page">
+  <header class="topbar">
+    <a class="back-btn" href="../../index.html">← 返回</a>
+    <div class="game-title">记忆翻翻乐</div>
+    <button class="icon-btn" type="button" id="btnSpeak" aria-label="朗读玩法">🔊 读题</button>
+  </header>
+
+  <main class="game-main">
+    <div class="progress-row">
+      <span id="statusLabel">找到 0 / 4 对</span>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+
+    <section class="play-card">
+      <h1 class="prompt" id="prompt">翻开两张卡片，找出一对好朋友</h1>
+      <p class="sub-hint">记住它们的位置哦！</p>
+      <div class="memory-grid" id="memoryGrid" role="group" aria-label="记忆卡片"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div class="overlay" id="winOverlay" hidden>
+    <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-emoji" aria-hidden="true">🎉</div>
+      <h2 id="winTitle">太棒了！</h2>
+      <p id="winDesc"></p>
+      <div class="stars" id="winStars" role="img"></div>
+      <div class="overlay-actions">
+        <button class="btn btn-primary" type="button" id="btnAgain">再玩一次</button>
+        <a class="btn btn-ghost" href="../../index.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -2,30 +2,133 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-      color: #fff;
-    }
-    main { text-align: center; padding: 2rem; }
-    h1 { font-size: clamp(2.5rem, 8vw, 5rem); letter-spacing: 0.05em; }
-    p { margin-top: 1rem; font-size: 1.1rem; opacity: 0.85; }
-    footer { position: fixed; bottom: 1rem; width: 100%; text-align: center; font-size: 0.85rem; opacity: 0.6; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>童趣益智乐园 · 3–6 岁儿童益智互动游戏</title>
+  <meta name="description" content="为 3–6 岁小朋友准备的免费益智互动游戏：数一数、形状配对、比一比、规律接龙、记忆翻翻乐、找不同。无广告、无内购、不收集个人信息。">
+  <meta name="theme-color" content="#FFF8EC">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-  <main>
-    <h1>Hello, World!</h1>
-    <p>这是部署在 GitHub Pages 上的第一个页面。</p>
-  </main>
-  <footer>Powered by GitHub Pages</footer>
+  <div class="site">
+    <header class="hero">
+      <div class="hero-badge">🌱 3–6 岁 · 玩中学</div>
+      <h1>童趣<span class="hl">益智</span>乐园</h1>
+      <p class="hero-sub">为 3–6 岁小朋友准备的互动益智小游戏。没有广告，没有内购，不收集个人信息，陪孩子在点一点、想一想中快乐成长。</p>
+      <div class="hero-meta" aria-label="特色">
+        <span>🧠 动脑想一想</span>
+        <span>👆 动手点一点</span>
+        <span>🌟 正向鼓励不催促</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="filter-bar" role="group" aria-label="按年龄筛选游戏">
+        <button class="chip on" type="button" data-filter="all" aria-pressed="true">全部游戏</button>
+        <button class="chip" type="button" data-filter="3-4" aria-pressed="false">3–4 岁</button>
+        <button class="chip" type="button" data-filter="4-5" aria-pressed="false">4–5 岁</button>
+        <button class="chip" type="button" data-filter="5-6" aria-pressed="false">5–6 岁</button>
+      </div>
+
+      <section class="game-grid" id="gameGrid" aria-label="游戏列表">
+        <a class="game-card" href="./games/counting/" data-ages="3-4" style="--tint:#FF6B5E;--tint-soft:#FFE4E0;">
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">🍎</div>
+            <span class="card-age">3–4 岁</span>
+          </div>
+          <h2>数一数 · 果园摘果子</h2>
+          <span class="card-tag">数学认知 · 点数</span>
+          <p>用小手点一点果子，一个一个数，选出正确的数量，认识 5 以内的数。</p>
+          <span class="card-go">开始玩 →</span>
+        </a>
+
+        <a class="game-card" href="./games/shapes/" data-ages="3-4 4-5" style="--tint:#3A86FF;--tint-soft:#E3EEFF;">
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">🔷</div>
+            <span class="card-age">3–5 岁</span>
+          </div>
+          <h2>形状小屋</h2>
+          <span class="card-tag">数学认知 · 形状</span>
+          <p>找一找和模型一样的形状，认识圆形、正方形、三角形、长方形、星形和心形。</p>
+          <span class="card-go">开始玩 →</span>
+        </a>
+
+        <a class="game-card" href="./games/compare/" data-ages="4-5" style="--tint:#2A9D8F;--tint-soft:#DFF5F1;">
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">📏</div>
+            <span class="card-age">4–5 岁</span>
+          </div>
+          <h2>比一比 · 大小长短</h2>
+          <span class="card-tag">数学认知 · 比较</span>
+          <p>比一比大小、长短和多少，学习用眼睛观察、一一对应来比较。</p>
+          <span class="card-go">开始玩 →</span>
+        </a>
+
+        <a class="game-card" href="./games/pattern/" data-ages="5-6" style="--tint:#7C6CF2;--tint-soft:#ECE8FF;">
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">🚂</div>
+            <span class="card-age">5–6 岁</span>
+          </div>
+          <h2>规律小火车</h2>
+          <span class="card-tag">数学认知 · 规律</span>
+          <p>看一看重复出现的排列，猜一猜接下来应该是什么，发现简单的规律。</p>
+          <span class="card-go">开始玩 →</span>
+        </a>
+
+        <a class="game-card" href="./games/memory/" data-ages="4-5 5-6" style="--tint:#FFB703;--tint-soft:#FFF1CC;">
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">🧠</div>
+            <span class="card-age">4–6 岁</span>
+          </div>
+          <h2>记忆翻翻乐</h2>
+          <span class="card-tag">认知发展 · 工作记忆</span>
+          <p>翻开两张卡片，记住它们的位置，找出成对的好朋友，锻炼短时记忆。</p>
+          <span class="card-go">开始玩 →</span>
+        </a>
+
+        <a class="game-card" href="./games/spot/" data-ages="4-5 5-6" style="--tint:#E86A92;--tint-soft:#FFE6EF;">
+          <div class="card-top">
+            <div class="card-icon" aria-hidden="true">👀</div>
+            <span class="card-age">4–6 岁</span>
+          </div>
+          <h2>火眼金睛 · 找不同</h2>
+          <span class="card-tag">认知发展 · 视觉辨别</span>
+          <p>在一群相同的图案里找出不一样的那一个，锻炼观察力与专注力。</p>
+          <span class="card-go">开始玩 →</span>
+        </a>
+      </section>
+
+      <section class="parent-note">
+        <h2>给家长和老师的话</h2>
+        <p>每个游戏都标注了适龄范围、学习领域和核心经验。建议亲子共玩、跟随孩子的节奏，每次 10–15 分钟，不追求速度和分数。</p>
+        <p>游戏不能替代真实生活中的操作与体验，欢迎结合实物（水果、积木、小棒）一起玩。更多使用建议与内容审核说明，请查看 <a href="./guide.html">家长与教师指南 →</a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      童趣益智乐园 · 纯静态页面，无广告 · 无内购 · 不收集个人信息
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.game-card'));
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            var on = c === chip;
+            c.classList.toggle('on', on);
+            c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var ages = (card.getAttribute('data-ages') || '').split(/\s+/);
+            card.hidden = !(filter === 'all' || ages.indexOf(filter) !== -1);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
