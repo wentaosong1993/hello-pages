@@ -1,6 +1,8 @@
 /* 童趣益智乐园 — 公共脚本
- * 仅提供：语音朗读、轻量音效、星星/通关弹层、进度点、洗牌。
- * 不发起任何网络请求，不收集任何个人信息；不含第三方统计或广告代码。
+ * 提供：中/英文语音朗读、轻量音效、星星/通关弹层、进度点、洗牌、
+ *       护眼任务计数与强制 20 秒休息层。
+ * 不发起任何网络请求，不收集任何个人信息；仅用 sessionStorage 保存
+ * 当前标签页会话内的任务计数（用于护眼休息），关闭标签页即清除。
  */
 (function () {
   'use strict';
@@ -73,43 +75,50 @@
     }
   }
 
-  /* ---------- 语音朗读（浏览器自带 TTS，可选） ---------- */
-  function pickChineseVoice() {
+  /* ---------- 语音朗读（浏览器自带 TTS，可选；支持中/英） ---------- */
+  function pickVoiceFor(lang) {
     if (!('speechSynthesis' in window)) return null;
     var voices = window.speechSynthesis.getVoices() || [];
-    if (!voices.length) return null;
+    var prefix = String(lang || 'zh-CN').toLowerCase().slice(0, 2);
     for (var i = 0; i < voices.length; i++) {
-      if (/^zh[-_]CN/i.test(voices[i].lang)) return voices[i];
-    }
-    for (var j = 0; j < voices.length; j++) {
-      if (/^zh/i.test(voices[j].lang)) return voices[j];
+      if (String(voices[i].lang || '').toLowerCase().indexOf(prefix) === 0) return voices[i];
     }
     return null;
   }
 
-  function speak(text) {
+  function speak(text, opts) {
     if (!text || !('speechSynthesis' in window)) return;
+    opts = opts || {};
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = 'zh-CN';
-      u.rate = 0.9;
-      u.pitch = 1.1;
-      var v = pickChineseVoice();
+      u.lang = opts.lang || 'zh-CN';
+      u.rate = typeof opts.rate === 'number' ? opts.rate : 0.9;
+      u.pitch = typeof opts.pitch === 'number' ? opts.pitch : 1.1;
+      var v = pickVoiceFor(u.lang);
       if (v) u.voice = v;
       window.speechSynthesis.speak(u);
     } catch (e) { /* 语音不可用时静默降级为文字提示 */ }
+  }
+
+  function speakEnglish(text, rate) {
+    speak(text, { lang: 'en-US', rate: rate || 0.78, pitch: 1.05 });
+  }
+
+  function supportsSpeech() {
+    return 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined';
   }
 
   if ('speechSynthesis' in window) {
     try { window.speechSynthesis.getVoices(); } catch (e) { /* noop */ }
   }
 
-  /* 绑定顶部「听题目」按钮 */
+  /* 绑定顶部「听题目」按钮（getText 可返回字符串，或自行处理朗读） */
   function bindSpeak(button, getText) {
     if (!button) return;
     button.addEventListener('click', function () {
-      speak(typeof getText === 'function' ? getText() : getText);
+      var text = typeof getText === 'function' ? getText() : getText;
+      if (text) speak(text);
     });
   }
 
@@ -153,6 +162,114 @@
     }, 3600);
   }
 
+  /* ---------- 护眼任务计数（仅当前标签页会话） ---------- */
+  var TASK_KEY = 'kids_toy_tasks_since_rest';
+  var REST_TARGET = 5;
+  var REST_SECONDS = 20;
+  var memoryTasks = 0;
+
+  function getTasks() {
+    try {
+      var v = window.sessionStorage.getItem(TASK_KEY);
+      return v ? (parseInt(v, 10) || 0) : 0;
+    } catch (e) {
+      return memoryTasks;
+    }
+  }
+
+  function setTasks(n) {
+    memoryTasks = Math.max(0, n | 0);
+    try { window.sessionStorage.setItem(TASK_KEY, String(memoryTasks)); } catch (e) { /* 隐私模式降级为内存计数 */ }
+  }
+
+  function addTask() {
+    var n = getTasks() + 1;
+    setTasks(n);
+    return n;
+  }
+
+  function resetTasks() {
+    setTasks(0);
+  }
+
+  function ensureRestOverlay() {
+    var el = document.getElementById('restOverlay');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'restOverlay';
+    el.className = 'overlay rest-overlay';
+    el.hidden = true;
+    el.innerHTML =
+      '<div class="rest-sky" aria-hidden="true">' +
+        '<span class="rest-butterfly">🦋</span>' +
+        '<span class="rest-leaf leaf-a">🌿</span>' +
+        '<span class="rest-leaf leaf-b">🌳</span>' +
+      '</div>' +
+      '<div class="win-card rest-card" role="dialog" aria-modal="true" aria-labelledby="restTitle">' +
+        '<div class="win-emoji" aria-hidden="true">👀</div>' +
+        '<h2 id="restTitle">眼睛累啦，休息一下吧！</h2>' +
+        '<p id="restDesc">头不要动，眼睛跟着小蝴蝶看一看远处，眨眨眼睛。</p>' +
+        '<div class="rest-timer" id="restTimer" aria-live="off">20 秒</div>' +
+        '<div class="rest-progress" aria-hidden="true"><div class="rest-progress-bar" id="restBar"></div></div>' +
+        '<p class="rest-tip">看远一点 · 眨眨眼睛 · 转转小眼睛</p>' +
+        '<div class="overlay-actions">' +
+          '<button class="btn btn-primary" type="button" id="restDoneBtn" disabled>休息中…</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(el);
+    return el;
+  }
+
+  var restTimer = null;
+
+  function showRest(onDone) {
+    if (restTimer) return;
+    var overlay = ensureRestOverlay();
+    var timerEl = document.getElementById('restTimer');
+    var barEl = document.getElementById('restBar');
+    var doneBtn = document.getElementById('restDoneBtn');
+    if (!timerEl || !barEl || !doneBtn) return;
+
+    timerEl.textContent = REST_SECONDS + ' 秒';
+    barEl.style.width = '0%';
+    doneBtn.disabled = true;
+    doneBtn.textContent = '休息中…';
+    overlay.hidden = false;
+    window.requestAnimationFrame(function () { overlay.classList.add('show'); });
+
+    var start = Date.now();
+    restTimer = window.setInterval(function () {
+      var elapsed = (Date.now() - start) / 1000;
+      var remain = Math.max(0, Math.ceil(REST_SECONDS - elapsed));
+      timerEl.textContent = remain > 0 ? remain + ' 秒' : '完成啦！';
+      barEl.style.width = Math.min(100, (elapsed / REST_SECONDS) * 100) + '%';
+      if (elapsed >= REST_SECONDS) {
+        window.clearInterval(restTimer);
+        restTimer = null;
+        doneBtn.disabled = false;
+        doneBtn.textContent = '休息好了，继续吧';
+        doneBtn.focus();
+        tone('win');
+        speak('眼睛休息好啦，真棒！');
+      }
+    }, 250);
+
+    doneBtn.onclick = function () {
+      if (doneBtn.disabled) return;
+      overlay.classList.remove('show');
+      overlay.hidden = true;
+      resetTasks();
+      if (typeof onDone === 'function') onDone();
+    };
+  }
+
+  function initRestGuard() {
+    var body = document.body;
+    if (!body) return;
+    if (body.getAttribute('data-rest-page')) return;
+    if (getTasks() >= REST_TARGET) showRest();
+  }
+
   function hideWin() {
     var overlay = $('#winOverlay');
     if (!overlay) return;
@@ -182,6 +299,13 @@
       }
       starsEl.setAttribute('aria-label', '获得 ' + stars + ' 颗星');
     }
+    var card = overlay.querySelector('.win-card');
+    if (card && !card.querySelector('.win-eye-tip')) {
+      var tip = document.createElement('p');
+      tip.className = 'win-eye-tip';
+      tip.textContent = '🌿 玩完记得看看远处，眨眨眼睛哦';
+      card.appendChild(tip);
+    }
     overlay.hidden = false;
     window.requestAnimationFrame(function () { overlay.classList.add('show'); });
     if (againBtn) {
@@ -190,11 +314,23 @@
         if (typeof opts.onAgain === 'function') opts.onAgain();
       };
     }
+
+    var tasks = addTask();
+    var restDue = tasks >= REST_TARGET;
+    if (restDue && againBtn) againBtn.disabled = true;
+
     tone('win');
     confetti(overlay);
     window.setTimeout(function () {
       if (againBtn && overlay.classList.contains('show')) againBtn.focus();
     }, 250);
+    if (restDue) {
+      window.setTimeout(function () {
+        showRest(function () {
+          if (againBtn) againBtn.disabled = false;
+        });
+      }, 900);
+    }
   }
 
   /* 小工具：给元素加一次抖动反馈 */
@@ -213,11 +349,26 @@
     sample: sample,
     tone: tone,
     speak: speak,
+    speakEnglish: speakEnglish,
+    supportsSpeech: supportsSpeech,
     bindSpeak: bindSpeak,
     renderDots: renderDots,
     starsForFirstTry: starsForFirstTry,
     showWin: showWin,
     hideWin: hideWin,
-    shake: shake
+    shake: shake,
+    getTasks: getTasks,
+    setTasks: setTasks,
+    addTask: addTask,
+    resetTasks: resetTasks,
+    showRest: showRest,
+    REST_TARGET: REST_TARGET,
+    REST_SECONDS: REST_SECONDS
   };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRestGuard);
+  } else {
+    initRestGuard();
+  }
 })();

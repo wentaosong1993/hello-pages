@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>字母雨林 · 大小写配对 | 童趣益智乐园</title>
+  <meta name="theme-color" content="#FFF8EC">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    .jungle-card { background: linear-gradient(180deg, #fff 0%, #F4FCF4 100%); }
+    .model-row {
+      display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 14px 18px;
+      background: linear-gradient(135deg, #EAF9EC, #DDF5E4); border-radius: 24px;
+      border: 2px dashed #B9E5C6;
+    }
+    .letter-model {
+      width: 96px; height: 96px; border-radius: 26px; background: #fff; flex: none;
+      display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm);
+      font-family: "Comic Sans MS", "Trebuchet MS", var(--font);
+      font-size: clamp(46px, 10vw, 58px); font-weight: 900; color: var(--teal);
+    }
+    .model-meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .model-word { font-weight: 800; color: #2C6B4F; font-size: clamp(15px, 2.4vw, 19px); }
+    .letter-options { grid-template-columns: repeat(3, 1fr); }
+    .letter-options .option {
+      min-height: 104px; border-radius: 30px; background: #fff;
+      font-family: "Comic Sans MS", "Trebuchet MS", var(--font);
+      font-size: clamp(42px, 9vw, 58px); font-weight: 900; color: var(--teal);
+    }
+    @media (max-width: 430px) {
+      .letter-options { gap: 8px; }
+      .letter-options .option { min-height: 88px; }
+    }
+  </style>
+</head>
+<body class="game-page">
+  <header class="topbar">
+    <a class="back-btn" href="../../index.html">← 返回</a>
+    <div class="game-title">字母雨林 · 大小写配对</div>
+    <button class="icon-btn" type="button" id="btnSpeak" aria-label="朗读题目">🔊 读题</button>
+  </header>
+
+  <main class="game-main">
+    <div class="progress-row">
+      <span id="roundLabel">第 1 关 / 共 6 关</span>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+
+    <section class="play-card jungle-card">
+      <h1 class="prompt" id="prompt">找一找，它的小写字母是哪一个？</h1>
+      <div class="model-row">
+        <div class="letter-model" id="modelLetter" aria-hidden="true">A</div>
+        <div class="model-meta">
+          <span class="pill" style="align-self:flex-start; background:var(--teal-soft); color:var(--teal); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:800;">大写字母</span>
+          <span class="model-word" id="modelWord"></span>
+        </div>
+      </div>
+      <p class="sub-hint">小写字母和大写字母读音一样，长相也很像哦。</p>
+      <div class="options letter-options" id="options" role="group" aria-label="选择小写字母"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div class="overlay" id="winOverlay" hidden>
+    <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-emoji" aria-hidden="true">🎉</div>
+      <h2 id="winTitle">太棒了！</h2>
+      <p id="winDesc"></p>
+      <div class="stars" id="winStars" role="img"></div>
+      <div class="overlay-actions">
+        <button class="btn btn-primary" type="button" id="btnAgain">再玩一次</button>
+        <a class="btn btn-ghost" href="../../index.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/common.js"></script>
+  <script src="../../assets/alphabet.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

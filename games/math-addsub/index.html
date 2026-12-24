@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>加减小超市 · 10 与 20 以内 | 童趣益智乐园</title>
+  <meta name="theme-color" content="#FFF8EC">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <style>
+    .shop-card { background: linear-gradient(180deg, #fff 0%, #FFF9F0 100%); }
+    .shop-stage {
+      margin-top: 16px; padding: clamp(12px, 3vw, 20px); background: #FFF9EF;
+      border-radius: 24px; border: 2px dashed var(--line);
+    }
+    .shop-row {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: clamp(6px, 2vw, 14px);
+    }
+    .item-group {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: 2px 4px; padding: 8px 10px; border-radius: 16px; background: #fff;
+      box-shadow: var(--shadow-sm); max-width: 100%;
+    }
+    .shop-row .item-group.half-group { max-width: calc(50% - 22px); padding: 6px 8px; }
+    .shop-item {
+      display: inline-flex; align-items: center; justify-content: center; position: relative;
+      font-size: clamp(26px, 6vw, 38px); line-height: 1.05;
+    }
+    .shop-item.removed { opacity: .36; filter: grayscale(1); }
+    .shop-item.removed::after {
+      content: ''; position: absolute; left: -4%; right: -4%; top: 50%; height: 3px;
+      border-radius: 2px; background: #E0533D; transform: rotate(-35deg);
+    }
+    .ten-pack {
+      position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+      padding: 20px 6px 6px; border: 2px dashed #E6C98A; border-radius: 14px; background: #FFF6DD;
+    }
+    .ten-pack::before {
+      content: '10 个'; position: absolute; top: 3px; left: 8px;
+      font-size: 11px; font-weight: 800; color: #9A6A00;
+    }
+    .ten-pack .shop-item { font-size: clamp(15px, 3.6vw, 22px); }
+    .loose-items { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; justify-content: center; }
+    .op-sign { font-size: clamp(28px, 7vw, 42px); font-weight: 900; color: var(--coral); line-height: 1; }
+    .equation {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+      gap: clamp(6px, 2vw, 12px); margin-top: 14px; font-weight: 900;
+      font-size: clamp(26px, 7vw, 40px); color: var(--ink);
+    }
+    .eq-q { color: var(--coral); }
+    .math-options { grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
+    .math-options .option { min-height: 84px; font-size: clamp(26px, 7vw, 40px); font-weight: 800; }
+    .shop-card .sub-hint { text-align: center; }
+    @media (max-width: 430px) {
+      .math-options { gap: 8px; }
+      .math-options .option { min-height: 72px; }
+    }
+  </style>
+</head>
+<body class="game-page">
+  <header class="topbar">
+    <a class="back-btn" href="../../index.html">← 返回</a>
+    <div class="game-title">加减小超市</div>
+    <button class="icon-btn" type="button" id="btnSpeak" aria-label="朗读题目">🔊 读题</button>
+  </header>
+
+  <main class="game-main">
+    <div class="progress-row">
+      <span id="roundLabel">第 1 关 / 共 8 关</span>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+
+    <section class="play-card shop-card">
+      <h1 class="prompt" id="prompt">一共有几个？</h1>
+      <p class="sub-hint" id="subHint">点一点商品数一数，再选一选。</p>
+      <div class="shop-stage">
+        <div id="shopVisual"></div>
+        <div class="equation" id="equation" aria-label="算式"></div>
+      </div>
+      <div class="options math-options" id="options" role="group" aria-label="选择答案"></div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <div class="overlay" id="winOverlay" hidden>
+    <div class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-emoji" aria-hidden="true">🎉</div>
+      <h2 id="winTitle">太棒了！</h2>
+      <p id="winDesc"></p>
+      <div class="stars" id="winStars" role="img"></div>
+      <div class="overlay-actions">
+        <button class="btn btn-primary" type="button" id="btnAgain">再玩一次</button>
+        <a class="btn btn-ghost" href="../../index.html">返回首页</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../assets/common.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

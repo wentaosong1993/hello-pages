@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>护眼小站 · 追蝴蝶 | 童趣益智乐园</title>
+  <meta name="theme-color" content="#FFF8EC">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body class="game-page eye-page" data-rest-page="1">
+  <header class="topbar">
+    <a class="back-btn" href="./index.html">← 返回</a>
+    <div class="game-title">护眼小站 · 追蝴蝶</div>
+    <span style="width: 74px;" aria-hidden="true"></span>
+  </header>
+
+  <main class="game-main">
+    <section class="play-card eye-card">
+      <h1 class="prompt" id="prompt">眼睛累了吗？跟着小蝴蝶飞一飞吧！</h1>
+      <p class="sub-hint">头不要动，眼睛跟着小蝴蝶看远处，轻轻眨眨眼。</p>
+      <div class="eye-stage">
+        <div class="eye-sun" aria-hidden="true"></div>
+        <span class="eye-cloud cloud-1" aria-hidden="true">☁️</span>
+        <span class="eye-cloud cloud-2" aria-hidden="true">☁️</span>
+        <span class="eye-tree tree-1" aria-hidden="true">🌳</span>
+        <span class="eye-tree tree-2" aria-hidden="true">🌳</span>
+        <span class="eye-fly" id="eyeFly" aria-hidden="true">🦋</span>
+      </div>
+      <div class="eye-timer-row">
+        <div class="eye-timer" id="eyeTimer">20 秒</div>
+        <div class="eye-progress" aria-hidden="true"><div class="eye-progress-bar" id="eyeBar"></div></div>
+      </div>
+      <div class="eye-actions">
+        <button class="btn btn-primary" type="button" id="btnStart">开始追蝴蝶</button>
+        <a class="btn btn-ghost" href="./index.html">返回首页</a>
+      </div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <div class="eye-tips">
+        <strong>护眼小口诀</strong>
+        <ul>
+          <li>看屏幕 20 分钟，就看看 6 米外的远处 20 秒（20-20-20）。</li>
+          <li>3–6 岁每天看屏幕不超过 1 小时，越少越好；单次不超过 10–15 分钟。</li>
+          <li>头不要跟着蝴蝶转，只动小眼睛；眼睛累了就轻轻眨一眨。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="./assets/common.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var K = window.KidsGame;
+      var DURATION = 20;
+      var running = false;
+      var timer = null;
+      var els = {
+        fly: document.getElementById('eyeFly'),
+        timer: document.getElementById('eyeTimer'),
+        bar: document.getElementById('eyeBar'),
+        btnStart: document.getElementById('btnStart'),
+        feedback: document.getElementById('feedback')
+      };
+
+      function start() {
+        if (running) return;
+        running = true;
+        els.btnStart.disabled = true;
+        els.btnStart.textContent = '跟着小蝴蝶…';
+        els.feedback.textContent = '';
+        els.feedback.classList.remove('is-hint');
+        els.fly.classList.remove('flying');
+        void els.fly.offsetWidth;
+        els.fly.classList.add('flying');
+        els.timer.textContent = DURATION + ' 秒';
+        els.bar.style.width = '0%';
+
+        var startAt = Date.now();
+        timer = window.setInterval(function () {
+          var elapsed = (Date.now() - startAt) / 1000;
+          var remain = Math.max(0, Math.ceil(DURATION - elapsed));
+          els.timer.textContent = remain > 0 ? remain + ' 秒' : '完成啦';
+          els.bar.style.width = Math.min(100, (elapsed / DURATION) * 100) + '%';
+          if (elapsed >= DURATION) {
+            window.clearInterval(timer);
+            timer = null;
+            running = false;
+            els.fly.classList.remove('flying');
+            els.btnStart.disabled = false;
+            els.btnStart.textContent = '再追一次';
+            K.resetTasks();
+            K.tone('win');
+            els.feedback.textContent = '眼睛休息好啦！你真棒！';
+            K.speak('眼睛休息好啦！你真棒！');
+          }
+        }, 250);
+      }
+
+      els.btnStart.addEventListener('click', start);
+    })();
+  </script>
+</body>
+</html>

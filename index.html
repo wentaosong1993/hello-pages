@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>童趣益智乐园 · 3–6 岁儿童益智互动游戏</title>
-  <meta name="description" content="为 3–6 岁小朋友准备的免费益智互动游戏：数一数、形状配对、比一比、规律接龙、记忆翻翻乐、找不同。无广告、无内购、不收集个人信息。">
+  <meta name="description" content="为 3–6 岁小朋友准备的免费益智互动游戏：数学（点数、形状、比较、规律、百数表、加减、乘除启蒙）、英语字母（听、说、读、写）与观察记忆，并带护眼休息提醒。无广告、无内购、不收集个人信息。">
   <meta name="theme-color" content="#FFF8EC">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./assets/style.css">
@@ -14,11 +14,12 @@
     <header class="hero">
       <div class="hero-badge">🌱 3–6 岁 · 玩中学</div>
       <h1>童趣<span class="hl">益智</span>乐园</h1>
-      <p class="hero-sub">为 3–6 岁小朋友准备的互动益智小游戏。没有广告，没有内购，不收集个人信息，陪孩子在点一点、想一想中快乐成长。</p>
+      <p class="hero-sub">为 3–6 岁小朋友准备的 14 个互动益智小游戏：数学、字母听说读写、观察记忆，还有护眼小站。没有广告，没有内购，不收集个人信息。</p>
       <div class="hero-meta" aria-label="特色">
         <span>🧠 动脑想一想</span>
         <span>👆 动手点一点</span>
         <span>🌟 正向鼓励不催促</span>
+        <span>🦋 每 5 个任务休息 20 秒</span>
       </div>
     </header>
 
@@ -30,90 +31,202 @@
         <button class="chip" type="button" data-filter="5-6" aria-pressed="false">5–6 岁</button>
       </div>
 
-      <section class="game-grid" id="gameGrid" aria-label="游戏列表">
-        <a class="game-card" href="./games/counting/" data-ages="3-4" style="--tint:#FF6B5E;--tint-soft:#FFE4E0;">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🍎</div>
-            <span class="card-age">3–4 岁</span>
-          </div>
-          <h2>数一数 · 果园摘果子</h2>
-          <span class="card-tag">数学认知 · 点数</span>
-          <p>用小手点一点果子，一个一个数，选出正确的数量，认识 5 以内的数。</p>
-          <span class="card-go">开始玩 →</span>
-        </a>
+      <section class="eye-banner" aria-label="护眼提醒">
+        <div class="eye-banner-icon" aria-hidden="true">🦋</div>
+        <div class="eye-banner-text">
+          <h2>护眼小站 · 让眼睛休息一下</h2>
+          <p>每完成 5 个任务，会提醒小朋友休息 20 秒：看看远处、眨眨眼睛，跟着小蝴蝶动动眼球。也可以随时去护眼小站做眼动小游戏。</p>
+        </div>
+        <a class="btn btn-primary" href="./eyecare.html">去护眼小站 →</a>
+      </section>
 
-        <a class="game-card" href="./games/shapes/" data-ages="3-4 4-5" style="--tint:#3A86FF;--tint-soft:#E3EEFF;">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🔷</div>
-            <span class="card-age">3–5 岁</span>
-          </div>
-          <h2>形状小屋</h2>
-          <span class="card-tag">数学认知 · 形状</span>
-          <p>找一找和模型一样的形状，认识圆形、正方形、三角形、长方形、星形和心形。</p>
-          <span class="card-go">开始玩 →</span>
-        </a>
+      <section class="game-section" data-section>
+        <h2 class="section-title">🔢 数学与逻辑 <span class="sec-sub">点数 · 形状 · 比较 · 规律 · 百数 · 加减 · 乘除</span></h2>
+        <div class="game-grid">
+          <a class="game-card" href="./games/counting/" data-ages="3-4" style="--tint:#FF6B5E;--tint-soft:#FFE4E0;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🍎</div>
+              <span class="card-age">3–4 岁</span>
+            </div>
+            <h2>数一数 · 果园摘果子</h2>
+            <span class="card-tag">数学认知 · 点数</span>
+            <p>用小手点一点果子，一个一个数，选出正确的数量，认识 5 以内的数。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
 
-        <a class="game-card" href="./games/compare/" data-ages="4-5" style="--tint:#2A9D8F;--tint-soft:#DFF5F1;">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">📏</div>
-            <span class="card-age">4–5 岁</span>
-          </div>
-          <h2>比一比 · 大小长短</h2>
-          <span class="card-tag">数学认知 · 比较</span>
-          <p>比一比大小、长短和多少，学习用眼睛观察、一一对应来比较。</p>
-          <span class="card-go">开始玩 →</span>
-        </a>
+          <a class="game-card" href="./games/shapes/" data-ages="3-4 4-5" style="--tint:#3A86FF;--tint-soft:#E3EEFF;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🔷</div>
+              <span class="card-age">3–5 岁</span>
+            </div>
+            <h2>形状小屋</h2>
+            <span class="card-tag">数学认知 · 形状</span>
+            <p>找一找和模型一样的形状，认识圆形、正方形、三角形、长方形、星形和心形。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
 
-        <a class="game-card" href="./games/pattern/" data-ages="5-6" style="--tint:#7C6CF2;--tint-soft:#ECE8FF;">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🚂</div>
-            <span class="card-age">5–6 岁</span>
-          </div>
-          <h2>规律小火车</h2>
-          <span class="card-tag">数学认知 · 规律</span>
-          <p>看一看重复出现的排列，猜一猜接下来应该是什么，发现简单的规律。</p>
-          <span class="card-go">开始玩 →</span>
-        </a>
+          <a class="game-card" href="./games/compare/" data-ages="4-5" style="--tint:#2A9D8F;--tint-soft:#DFF5F1;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">📏</div>
+              <span class="card-age">4–5 岁</span>
+            </div>
+            <h2>比一比 · 大小长短</h2>
+            <span class="card-tag">数学认知 · 比较</span>
+            <p>比一比大小、长短和多少，学习用眼睛观察、一一对应来比较。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
 
-        <a class="game-card" href="./games/memory/" data-ages="4-5 5-6" style="--tint:#FFB703;--tint-soft:#FFF1CC;">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">🧠</div>
-            <span class="card-age">4–6 岁</span>
-          </div>
-          <h2>记忆翻翻乐</h2>
-          <span class="card-tag">认知发展 · 工作记忆</span>
-          <p>翻开两张卡片，记住它们的位置，找出成对的好朋友，锻炼短时记忆。</p>
-          <span class="card-go">开始玩 →</span>
-        </a>
+          <a class="game-card" href="./games/pattern/" data-ages="5-6" style="--tint:#7C6CF2;--tint-soft:#ECE8FF;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🚂</div>
+              <span class="card-age">5–6 岁</span>
+            </div>
+            <h2>规律小火车</h2>
+            <span class="card-tag">数学认知 · 规律</span>
+            <p>看一看重复出现的排列，猜一猜接下来应该是什么，发现简单的规律。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
 
-        <a class="game-card" href="./games/spot/" data-ages="4-5 5-6" style="--tint:#E86A92;--tint-soft:#FFE6EF;">
-          <div class="card-top">
-            <div class="card-icon" aria-hidden="true">👀</div>
-            <span class="card-age">4–6 岁</span>
-          </div>
-          <h2>火眼金睛 · 找不同</h2>
-          <span class="card-tag">认知发展 · 视觉辨别</span>
-          <p>在一群相同的图案里找出不一样的那一个，锻炼观察力与专注力。</p>
-          <span class="card-go">开始玩 →</span>
-        </a>
+          <a class="game-card" href="./games/number-chart/" data-ages="4-5 5-6" style="--tint:#3A6FF7;--tint-soft:#E5EEFF;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🔢</div>
+              <span class="card-age">4–6 岁</span>
+            </div>
+            <h2>百数王国 · 数字捉迷藏</h2>
+            <span class="card-tag">数学认知 · 1–100 数序</span>
+            <p>在百数表里找出躲起来的数字，发现左右相差 1、上下相差 10 的小秘密。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+
+          <a class="game-card" href="./games/math-addsub/" data-ages="4-5 5-6" style="--tint:#E76F51;--tint-soft:#FFE7DF;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🧺</div>
+              <span class="card-age">4–6 岁</span>
+            </div>
+            <h2>加减小超市</h2>
+            <span class="card-tag">数学认知 · 加减法</span>
+            <p>帮小动物数一数、买一买，在 10 以内和“10 加几”的情境里理解加减法。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+
+          <a class="game-card" href="./games/math-muldiv/" data-ages="5-6" style="--tint:#8E44AD;--tint-soft:#F0E4F7;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🍄</div>
+              <span class="card-age">5–6 岁</span>
+            </div>
+            <h2>乘除小魔法</h2>
+            <span class="card-tag">数学认知 · 乘除启蒙</span>
+            <p>几个几合起来是多少？平均分一分每份有几个？在花园里看懂乘法和除法。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="game-section" data-section>
+        <h2 class="section-title">🗣️ 字母与语言 <span class="sec-sub">A–Z 听 · 说 · 读 · 写</span></h2>
+        <div class="game-grid">
+          <a class="game-card" href="./games/letter-listen/" data-ages="4-5 5-6" style="--tint:#3A86FF;--tint-soft:#E6F0FF;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🎧</div>
+              <span class="card-age">4–6 岁</span>
+            </div>
+            <h2>字母云朵 · 听音找字母</h2>
+            <span class="card-tag">语言启蒙 · 听音辨认</span>
+            <p>听一听字母的英文发音，在云朵里找到对应的大写字母，认识 A–Z。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+
+          <a class="game-card" href="./games/letter-match/" data-ages="4-5 5-6" style="--tint:#2F9E44;--tint-soft:#DFF5E1;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🌿</div>
+              <span class="card-age">4–6 岁</span>
+            </div>
+            <h2>字母雨林 · 大小写配对</h2>
+            <span class="card-tag">语言启蒙 · 大小写</span>
+            <p>大写字母和小写字母是一对好朋友，帮它们牵牵手、配配对。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+
+          <a class="game-card" href="./games/letter-order/" data-ages="4-5 5-6" style="--tint:#7C6CF2;--tint-soft:#ECE8FF;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🔠</div>
+              <span class="card-age">4–6 岁</span>
+            </div>
+            <h2>字母小火车 · A–Z 顺序</h2>
+            <span class="card-tag">语言启蒙 · 字母顺序</span>
+            <p>按 A、B、C 的顺序坐好小火车，找一找哪个字母掉队了。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+
+          <a class="game-card" href="./games/letter-echo/" data-ages="3-4 4-5 5-6" style="--tint:#E86A92;--tint-soft:#FFE6EF;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🗣️</div>
+              <span class="card-age">3–6 岁</span>
+            </div>
+            <h2>字母回声谷 · 听一听说一说</h2>
+            <span class="card-tag">语言启蒙 · 听说跟读</span>
+            <p>听一听字母和单词，大声跟读出来，在回声谷里练习开口说。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+
+          <a class="game-card" href="./games/letter-trace/" data-ages="4-5 5-6" style="--tint:#F08C2E;--tint-soft:#FFEBD6;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">✏️</div>
+              <span class="card-age">4–6 岁</span>
+            </div>
+            <h2>字母描一描</h2>
+            <span class="card-tag">前书写 · 描画字母</span>
+            <p>用手指沿着虚线描一描大写字母，锻炼小手灵活性和手眼协调。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="game-section" data-section>
+        <h2 class="section-title">👀 观察与记忆 <span class="sec-sub">工作记忆 · 视觉辨别</span></h2>
+        <div class="game-grid">
+          <a class="game-card" href="./games/memory/" data-ages="4-5 5-6" style="--tint:#FFB703;--tint-soft:#FFF1CC;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">🧠</div>
+              <span class="card-age">4–6 岁</span>
+            </div>
+            <h2>记忆翻翻乐</h2>
+            <span class="card-tag">认知发展 · 工作记忆</span>
+            <p>翻开两张卡片，记住它们的位置，找出成对的好朋友，锻炼短时记忆。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+
+          <a class="game-card" href="./games/spot/" data-ages="4-5 5-6" style="--tint:#E86A92;--tint-soft:#FFE6EF;">
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">👀</div>
+              <span class="card-age">4–6 岁</span>
+            </div>
+            <h2>火眼金睛 · 找不同</h2>
+            <span class="card-tag">认知发展 · 视觉辨别</span>
+            <p>在一群相同的图案里找出不一样的那一个，锻炼观察力与专注力。</p>
+            <span class="card-go">开始玩 →</span>
+          </a>
+        </div>
       </section>
 
       <section class="parent-note">
         <h2>给家长和老师的话</h2>
-        <p>每个游戏都标注了适龄范围、学习领域和核心经验。建议亲子共玩、跟随孩子的节奏，每次 10–15 分钟，不追求速度和分数。</p>
-        <p>游戏不能替代真实生活中的操作与体验，欢迎结合实物（水果、积木、小棒）一起玩。更多使用建议与内容审核说明，请查看 <a href="./guide.html">家长与教师指南 →</a></p>
+        <p>每个游戏都标注了适龄范围、学习领域和核心经验。建议亲子共玩、跟随孩子的节奏，每次 10–15 分钟，不追求速度和分数；每完成 5 个任务，页面会自动进入 20 秒护眼休息。</p>
+        <p>游戏不能替代真实生活中的操作与体验，欢迎结合实物（水果、积木、字母卡）一起玩。更多使用建议、护眼提示与内容审核说明，请查看 <a href="./guide.html">家长与教师指南 →</a></p>
       </section>
     </main>
 
     <footer class="site-footer">
-      童趣益智乐园 · 纯静态页面，无广告 · 无内购 · 不收集个人信息
+      童趣益智乐园 · 纯静态页面，无广告 · 无内购 · 不收集个人信息 · 仅在浏览器会话中记录护眼任务计数，关闭标签页即清除
     </footer>
   </div>
 
+  <script src="./assets/common.js"></script>
   <script>
     (function () {
       var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
       var cards = Array.prototype.slice.call(document.querySelectorAll('.game-card'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.game-section'));
       chips.forEach(function (chip) {
         chip.addEventListener('click', function () {
           var filter = chip.getAttribute('data-filter');
@@ -125,6 +238,12 @@
           cards.forEach(function (card) {
             var ages = (card.getAttribute('data-ages') || '').split(/\s+/);
             card.hidden = !(filter === 'all' || ages.indexOf(filter) !== -1);
+          });
+          sections.forEach(function (sec) {
+            var anyVisible = Array.prototype.some.call(sec.querySelectorAll('.game-card'), function (card) {
+              return !card.hidden;
+            });
+            sec.hidden = !anyVisible;
           });
         });
       });

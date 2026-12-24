@@ -262,3 +262,104 @@ footer.site-footer { text-align: center; padding: 28px 16px 40px; color: var(--m
   .icon-btn { padding: 10px 12px; font-size: 14px; }
   .back-btn { padding: 10px 13px; font-size: 14px; }
 }
+
+/* ================= 护眼提示与休息层 ================= */
+.win-card .win-eye-tip { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn:disabled:active { transform: none; }
+
+.overlay.rest-overlay {
+  z-index: 100; background: linear-gradient(180deg, #DDF2FF 0%, #E8F9EE 52%, #FFF8EC 100%);
+  backdrop-filter: none;
+}
+.rest-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.rest-butterfly {
+  position: absolute; top: 16%; left: 7%; font-size: clamp(38px, 8vw, 64px); line-height: 1;
+  animation: rest-fly 9s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 8px rgba(60, 100, 140, .16));
+}
+@keyframes rest-fly {
+  0% { transform: translate(0, 0) rotate(-8deg); }
+  35% { transform: translate(46vw, 26px) rotate(8deg); }
+  70% { transform: translate(64vw, 78px) rotate(-5deg); }
+  100% { transform: translate(18vw, 44px) rotate(6deg); }
+}
+.rest-leaf { position: absolute; bottom: 6%; font-size: clamp(58px, 14vw, 110px); opacity: .8; }
+.rest-leaf.leaf-a { left: 5%; }
+.rest-leaf.leaf-b { right: 6%; }
+.rest-card {
+  position: relative; z-index: 2; width: min(480px, 100%);
+  background: rgba(255, 255, 255, .9); border: 3px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 22px 55px rgba(45, 95, 130, .18); backdrop-filter: blur(2px);
+}
+.rest-card .win-emoji { animation: bob 2.2s ease-in-out infinite; }
+.rest-timer {
+  margin: 4px 0 10px; font-size: clamp(40px, 10vw, 60px); font-weight: 900;
+  color: var(--teal); line-height: 1.05; letter-spacing: .02em;
+}
+.rest-progress { height: 14px; border-radius: 999px; background: #E4F1EC; overflow: hidden; margin: 0 auto 12px; max-width: 300px; }
+.rest-progress-bar { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #2A9D8F, #7BD389); transition: width .25s linear; }
+.rest-tip { color: var(--muted); font-size: 14px; font-weight: 700; margin: 0 0 14px; }
+
+/* ================= 首页分组与护眼入口 ================= */
+.game-section { margin-top: 4px; }
+.game-section[hidden] { display: none; }
+.section-title {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  margin: 30px 0 16px; font-size: clamp(20px, 3vw, 26px); letter-spacing: .02em;
+}
+.section-title .sec-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
+.eye-banner {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  background: linear-gradient(135deg, #EAF8FF, #EDFBF0); border: 2px solid #D7EEF5;
+  border-radius: 26px; padding: 18px 22px; margin: 26px 0 6px; box-shadow: var(--shadow-sm);
+}
+.eye-banner-icon {
+  width: 62px; height: 62px; border-radius: 20px; background: #fff; flex: none;
+  display: flex; align-items: center; justify-content: center; font-size: 34px;
+  box-shadow: var(--shadow-sm);
+}
+.eye-banner-text { flex: 1; min-width: 210px; }
+.eye-banner-text h2 { margin: 0 0 4px; font-size: clamp(18px, 2.6vw, 22px); }
+.eye-banner-text p { margin: 0; color: var(--muted); font-size: 14px; }
+.eye-banner .btn { flex: none; font-size: 15px; padding: 11px 18px; min-height: 46px; }
+
+/* ================= 护眼小站 ================= */
+.eye-card { padding: clamp(16px, 3vw, 28px); }
+.eye-stage {
+  position: relative; height: clamp(230px, 44vh, 380px); border-radius: 24px; overflow: hidden;
+  background: linear-gradient(180deg, #BDEBFF 0%, #E8F8FF 58%, #D8F3DD 58%, #C7EDCF 100%);
+  border: 2px solid #D7EEF5;
+}
+.eye-sun {
+  position: absolute; top: 18px; right: 26px; width: 54px; height: 54px; border-radius: 50%;
+  background: #FFE27A; box-shadow: 0 0 0 12px rgba(255, 226, 122, .35);
+}
+.eye-cloud { position: absolute; font-size: 42px; opacity: .95; }
+.eye-cloud.cloud-1 { top: 14%; left: 10%; }
+.eye-cloud.cloud-2 { top: 32%; right: 14%; font-size: 34px; }
+.eye-tree { position: absolute; bottom: 7%; font-size: clamp(46px, 11vw, 78px); }
+.eye-tree.tree-1 { left: 6%; }
+.eye-tree.tree-2 { right: 6%; }
+.eye-fly {
+  position: absolute; top: 46%; left: 12%; font-size: clamp(40px, 9vw, 62px); line-height: 1;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .12));
+}
+.eye-fly.flying { animation: eye-fly-path 4.6s ease-in-out infinite alternate; }
+@keyframes eye-fly-path {
+  0% { transform: translate(0, 0) rotate(-10deg); }
+  20% { transform: translate(24vw, -12vmin) rotate(8deg); }
+  40% { transform: translate(46vw, 10px) rotate(-6deg); }
+  60% { transform: translate(28vw, 12vmin) rotate(10deg); }
+  80% { transform: translate(54vw, -8vmin) rotate(-8deg); }
+  100% { transform: translate(12vw, 10px) rotate(6deg); }
+}
+.eye-timer-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 16px; }
+.eye-timer { font-size: clamp(24px, 6vw, 34px); font-weight: 900; color: var(--teal); min-width: 92px; }
+.eye-progress { flex: 1; min-width: 120px; height: 14px; border-radius: 999px; background: #E8F3EE; overflow: hidden; }
+.eye-progress-bar { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #2A9D8F, #7BD389); transition: width .25s linear; }
+.eye-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.eye-tips { margin-top: 16px; padding: 14px 16px; background: #F7FBF8; border-radius: 18px; color: var(--muted); font-size: 14px; }
+.eye-tips strong { color: var(--ink); }
+.eye-tips ul { margin: 6px 0 0; padding-left: 1.2em; }
+.eye-tips li { margin: 3px 0; }
