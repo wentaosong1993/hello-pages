@@ -221,6 +221,7 @@
   }
 
   var restTimer = null;
+  var restFlyRaf = null;
 
   function showRest(onDone) {
     if (restTimer) return;
@@ -229,6 +230,7 @@
     var barEl = document.getElementById('restBar');
     var doneBtn = document.getElementById('restDoneBtn');
     if (!timerEl || !barEl || !doneBtn) return;
+    var fly = overlay.querySelector('.rest-butterfly');
 
     timerEl.textContent = REST_SECONDS + ' 秒';
     barEl.style.width = '0%';
@@ -238,6 +240,20 @@
     window.requestAnimationFrame(function () { overlay.classList.add('show'); });
 
     var start = Date.now();
+    /* 让蝴蝶始终真正飞起来：用 JS 动画，不依赖系统是否开启“减少动态效果” */
+    function animateFly() {
+      if (!restTimer) return;
+      if (fly) {
+        var phase = ((Date.now() - start) / 1000) * 0.95;
+        var x = 28 + 26 * Math.sin(phase);
+        var y = 34 + 26 * Math.sin(phase * 2);
+        var rot = 8 * Math.cos(phase);
+        fly.style.transform = 'translate(' + x.toFixed(2) + 'vw, ' + y.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+      }
+      restFlyRaf = window.requestAnimationFrame(animateFly);
+    }
+    restFlyRaf = window.requestAnimationFrame(animateFly);
+
     restTimer = window.setInterval(function () {
       var elapsed = (Date.now() - start) / 1000;
       var remain = Math.max(0, Math.ceil(REST_SECONDS - elapsed));
@@ -246,6 +262,11 @@
       if (elapsed >= REST_SECONDS) {
         window.clearInterval(restTimer);
         restTimer = null;
+        if (restFlyRaf) {
+          window.cancelAnimationFrame(restFlyRaf);
+          restFlyRaf = null;
+        }
+        if (fly) fly.style.transform = '';
         doneBtn.disabled = false;
         doneBtn.textContent = '休息好了，继续吧';
         doneBtn.focus();

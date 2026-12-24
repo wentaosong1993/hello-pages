@@ -19,7 +19,7 @@
     <section class="play-card eye-card">
       <h1 class="prompt" id="prompt">眼睛累了吗？跟着小蝴蝶飞一飞吧！</h1>
       <p class="sub-hint">头不要动，眼睛跟着小蝴蝶看远处，轻轻眨眨眼。</p>
-      <div class="eye-stage">
+      <div class="eye-stage" id="eyeStage">
         <div class="eye-sun" aria-hidden="true"></div>
         <span class="eye-cloud cloud-1" aria-hidden="true">☁️</span>
         <span class="eye-cloud cloud-2" aria-hidden="true">☁️</span>
@@ -54,14 +54,20 @@
       var K = window.KidsGame;
       var DURATION = 20;
       var running = false;
-      var timer = null;
+      var raf = null;
       var els = {
+        stage: document.getElementById('eyeStage'),
         fly: document.getElementById('eyeFly'),
         timer: document.getElementById('eyeTimer'),
         bar: document.getElementById('eyeBar'),
         btnStart: document.getElementById('btnStart'),
         feedback: document.getElementById('feedback')
       };
+
+      function setFlyTransform(dx, dy, rot) {
+        els.fly.style.transform = 'translate(-50%, -50%) translate(' + dx.toFixed(1) + 'px, ' +
+          dy.toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
+      }
 
       function start() {
         if (running) return;
@@ -70,31 +76,51 @@
         els.btnStart.textContent = '跟着小蝴蝶…';
         els.feedback.textContent = '';
         els.feedback.classList.remove('is-hint');
-        els.fly.classList.remove('flying');
-        void els.fly.offsetWidth;
         els.fly.classList.add('flying');
         els.timer.textContent = DURATION + ' 秒';
         els.bar.style.width = '0%';
 
-        var startAt = Date.now();
-        timer = window.setInterval(function () {
-          var elapsed = (Date.now() - startAt) / 1000;
+        var startAt = performance.now();
+        /* 用 requestAnimationFrame 驱动蝴蝶飞行，不依赖 CSS 动画与系统动效设置 */
+        function tick(now) {
+          if (!running) return;
+          var elapsed = (now - startAt) / 1000;
           var remain = Math.max(0, Math.ceil(DURATION - elapsed));
           els.timer.textContent = remain > 0 ? remain + ' 秒' : '完成啦';
           els.bar.style.width = Math.min(100, (elapsed / DURATION) * 100) + '%';
+
+          var rect = els.stage.getBoundingClientRect();
+          var phase = elapsed * 1.15;
+          var dx = rect.width * 0.34 * Math.sin(phase);
+          var dy = rect.height * 0.28 * Math.sin(phase * 1.6 + 0.4);
+          var rot = 10 * Math.cos(phase);
+          setFlyTransform(dx, dy, rot);
+
           if (elapsed >= DURATION) {
-            window.clearInterval(timer);
-            timer = null;
-            running = false;
-            els.fly.classList.remove('flying');
-            els.btnStart.disabled = false;
-            els.btnStart.textContent = '再追一次';
-            K.resetTasks();
-            K.tone('win');
-            els.feedback.textContent = '眼睛休息好啦！你真棒！';
-            K.speak('眼睛休息好啦！你真棒！');
+            finish();
+            return;
           }
-        }, 250);
+          raf = window.requestAnimationFrame(tick);
+        }
+        raf = window.requestAnimationFrame(tick);
+      }
+
+      function finish() {
+        running = false;
+        if (raf) {
+          window.cancelAnimationFrame(raf);
+          raf = null;
+        }
+        els.fly.classList.remove('flying');
+        setFlyTransform(0, 0, 0);
+        els.timer.textContent = '完成啦';
+        els.bar.style.width = '100%';
+        els.btnStart.disabled = false;
+        els.btnStart.textContent = '再追一次';
+        K.resetTasks();
+        K.tone('win');
+        els.feedback.textContent = '眼睛休息好啦！你真棒！';
+        K.speak('眼睛休息好啦！你真棒！');
       }
 
       els.btnStart.addEventListener('click', start);
